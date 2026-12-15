@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telhado Completo para Revit</title>
+<meta name="description" content="Plugin para Revit: desenhe o perímetro e gere telhas, terças, tesouras, rufos, calhas e quantitativos em um clique.">
+<script>
+/* =====================================================================
+   PREENCHA AQUI os seus dados (só isto precisa mudar na página)
+   ===================================================================== */
+var CONFIG = {
+  preco: 29.90,                 // preço em reais, ex.: 147 ou 147.90
+  chavePix: "06706939013",           // sua chave Pix: CPF, CNPJ, e-mail, celular (+5551999999999) ou chave aleatória
+  nomeRecebedor: "GUILHERME DE JESUS EVALDT",        // seu nome como aparece no banco (até 25 letras)
+  cidade: "CRICIUMA",             // sua cidade (até 15 letras)
+  whatsapp: "5551999418166",           // só números com DDI e DDD, ex.: 5551999999999
+  email: "guilhermeevaldt2004@gmail.com",              // e-mail para receber comprovantes
+  arquivo: "download/TelhadoCompleto-2.2.0.zip"
+};
+</script>
+<style>
+  :root {
+    --tinta: #16191d; --texto: #3b434b; --suave: #69737d; --linha: #e2e5e9;
+    --fundo: #f6f5f2; --cartao: #ffffff; --laranja: #c8641e; --laranja-esc: #a24f14;
+    --verde: #1f7a4d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--texto); background: var(--fundo); line-height: 1.55; font-size: 16px; }
+  a { color: var(--laranja-esc); }
+  .caixa { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header { background: var(--tinta); color: #fff; }
+  header .caixa { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .marca { font-weight: 700; letter-spacing: .01em; font-size: 17px; }
+  .marca span { color: #f0a46b; }
+  header nav a { color: #d9dde2; text-decoration: none; margin-left: 22px; font-size: 15px; }
+  header nav a:hover { color: #fff; }
+  .heroi { background: var(--tinta); color: #fff; padding: 56px 0 70px; }
+  .heroi .caixa { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .heroi .rotulo { color: #f0a46b; font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .heroi h1 { font-size: 44px; line-height: 1.12; margin: 10px 0 16px; color: #fff; }
+  .heroi p { color: #c9ced4; font-size: 18px; margin: 0 0 26px; max-width: 34em; }
+  .preco { font-size: 15px; color: #c9ced4; margin-bottom: 18px; }
+  .preco b { font-size: 30px; color: #fff; margin-left: 6px; }
+  .botao { display: inline-block; background: var(--laranja); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 8px; border: 0; font-size: 16px; cursor: pointer; font-family: inherit; }
+  .botao:hover { background: var(--laranja-esc); }
+  .botao { white-space: nowrap; }
+  .heroi .caixa > *, .grade > *, .compra > * { min-width: 0; }
+  .botao.claro { background: transparent; border: 1.5px solid #5b636c; color: #fff; margin-left: 10px; }
+  .botao.claro:hover { border-color: #fff; }
+  .botao.verde { background: var(--verde); }
+  .botao.verde:hover { background: #17603c; }
+  .botao.contorno { background: #fff; color: var(--tinta); border: 1.5px solid var(--linha); }
+  .botao.contorno:hover { border-color: var(--suave); }
+  .desenho { background: #20252b; border: 1px solid #2e353d; border-radius: 14px; padding: 18px; }
+  .desenho svg { width: 100%; height: auto; display: block; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #aeb5bd; margin-top: 10px; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  section { padding: 64px 0; }
+  h2 { font-size: 30px; color: var(--tinta); margin: 0 0 8px; line-height: 1.2; }
+  .intro { color: var(--suave); margin: 0 0 34px; font-size: 17px; max-width: 44em; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 22px; }
+  .cartao h3 { margin: 0 0 6px; color: var(--tinta); font-size: 18px; }
+  .cartao p { margin: 0; font-size: 15px; }
+  .num { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; background: #fbe9dc; color: var(--laranja-esc); border-radius: 50%; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .faixa { background: #fff; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+  .lista-req { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .lista-req div { border-left: 3px solid var(--laranja); padding: 2px 0 2px 14px; }
+  .lista-req b { display: block; color: var(--tinta); }
+  .compra { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .qr { text-align: center; }
+  .qr .img { background: #fff; display: inline-block; padding: 10px; border: 1px solid var(--linha); border-radius: 10px; }
+  .qr .img svg { width: 190px; height: 190px; display: block; }
+  .copia { width: 100%; font-family: Consolas, monospace; font-size: 12px; border: 1px solid var(--linha); border-radius: 8px; padding: 8px; resize: none; height: 64px; margin: 12px 0 10px; color: var(--texto); background: #fafafa; }
+  .aviso-config { background: #fff4e5; border: 1px solid #f3c48f; color: #7a4510; padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; }
+  .baixar { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--tinta); color: #fff; border-radius: 14px; padding: 30px 34px; }
+  .baixar h2 { color: #fff; }
+  .baixar p { color: #c9ced4; margin: 0; }
+  details { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 0 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--tinta); padding: 15px 0; }
+  details p { margin: 0 0 15px; }
+  footer { padding: 34px 0 48px; color: var(--suave); font-size: 14px; }
+  .copiado { color: var(--verde); font-size: 14px; margin-left: 10px; opacity: 0; transition: opacity .2s; }
+  .copiado.on { opacity: 1; }
+  @media (max-width: 860px) {
+    .heroi .caixa, .grade, .compra { grid-template-columns: 1fr; }
+    .lista-req { grid-template-columns: 1fr 1fr; }
+    .heroi h1 { font-size: 34px; }
+    header nav { display: none; }
+    .baixar { flex-direction: column; align-items: flex-start; }
+    .botao.claro { margin: 10px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="caixa">
+    <div class="marca">Telhado <span>Completo</span></div>
+    <nav><a href="#recursos">O que faz</a><a href="#comprar">Comprar</a><a href="#baixar">Baixar</a><a href="#duvidas">Dúvidas</a></nav>
+  </div>
+</header>
+
+<div class="heroi">
+  <div class="caixa">
+    <div>
+      <div class="rotulo">Plugin para Autodesk Revit</div>
+      <h1>Desenhe o perímetro. O telhado completo sai em um clique.</h1>
+      <p>Telhas com as ondas, terças, tesouras de madeira, rufos, calhas e a tabela de quantitativos, cada parte como um elemento separado no seu modelo.</p>
+      <div class="preco" id="preco-topo">Licença pessoal por <b class="valor-preco">R$ --</b> &middot; pagamento único via Pix</div>
+      <a class="botao" href="#comprar">Comprar com Pix</a><a class="botao claro" href="#recursos">Ver o que ele faz</a>
+    </div>
+    <div class="desenho" aria-label="Desenho esquemático de um telhado gerado pelo plugin">
+      <svg viewBox="0 0 420 250" role="img">
+        <!-- parede/platibanda -->
+        <rect x="18" y="128" width="16" height="104" fill="#4a525b"/>
+        <rect x="386" y="128" width="16" height="104" fill="#4a525b"/>
+        <!-- tesoura -->
+        <g stroke="#d9a066" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="40" y1="196" x2="380" y2="196"/>
+          <line x1="40" y1="190" x2="210" y2="86"/>
+          <line x1="380" y1="190" x2="210" y2="86"/>
+          <line x1="210" y1="90" x2="210" y2="194"/>
+          <line x1="125" y1="140" x2="125" y2="194"/><line x1="295" y1="140" x2="295" y2="194"/>
+          <line x1="125" y1="194" x2="210" y2="92"/><line x1="295" y1="194" x2="210" y2="92"/>
+        </g>
+        <!-- terças -->
+        <g fill="#b9804a">
+          <rect x="62" y="166" width="12" height="10" transform="rotate(-31 68 171)"/>
+          <rect x="104" y="141" width="12" height="10" transform="rotate(-31 110 146)"/>
+          <rect x="146" y="116" width="12" height="10" transform="rotate(-31 152 121)"/>
+          <rect x="188" y="91" width="12" height="10" transform="rotate(-31 194 96)"/>
+          <rect x="346" y="166" width="12" height="10" transform="rotate(31 352 171)"/>
+          <rect x="304" y="141" width="12" height="10" transform="rotate(31 310 146)"/>
+          <rect x="262" y="116" width="12" height="10" transform="rotate(31 268 121)"/>
+          <rect x="220" y="91" width="12" height="10" transform="rotate(31 226 96)"/>
+        </g>
+        <!-- telha ondulada -->
+        <g id="telhas" stroke="#e8e4dc" stroke-width="3.5" fill="none" stroke-linejoin="round"></g>
+        <!-- cumeeira -->
+        <path d="M193 79 L210 67 L227 79" stroke="#f0a46b" stroke-width="5" fill="none" stroke-linejoin="round"/>
+        <!-- calhas -->
+        <path d="M36 176 v16 h20 v-16" stroke="#c9ced4" stroke-width="3" fill="none"/>
+        <path d="M384 176 v16 h-20 v-16" stroke="#c9ced4" stroke-width="3" fill="none"/>
+        <!-- rufos -->
+        <path d="M18 126 h18 v40" stroke="#8fb3d9" stroke-width="3" fill="none"/>
+        <path d="M402 126 h-18 v40" stroke="#8fb3d9" stroke-width="3" fill="none"/>
+      </svg>
+      <div class="legenda">
+        <span><i style="background:#e8e4dc"></i>Telhas</span><span><i style="background:#f0a46b"></i>Cumeeira</span>
+        <span><i style="background:#b9804a"></i>Terças</span><span><i style="background:#d9a066"></i>Tesouras</span>
+        <span><i style="background:#c9ced4"></i>Calhas</span><span><i style="background:#8fb3d9"></i>Rufos</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="recursos">
+  <div class="caixa">
+    <h2>Tudo o que o telhado precisa, gerado para você</h2>
+    <p class="intro">Desenhe o telhado normalmente com "Telhado por perímetro", clique em <b>Telhado Completo</b>, escolha as opções e pronto. Cada parte vira um elemento próprio, com material e quantidade.</p>
+    <div class="grade">
+      <div class="cartao"><h3>Telhas com as ondas</h3><p>Fibrocimento 6 mm, metálica TP40, termoacústica TP40 + 30 mm, cerâmica colonial, cerâmica portuguesa/romana e concreto. Com cumeeira e espigões.</p></div>
+      <div class="cartao"><h3>Terças</h3><p>Seções 6x12 a 8x20, no espaçamento que você escolher: distribuído por igual ou em distância fixa.</p></div>
+      <div class="cartao"><h3>Tesouras de madeira</h3><p>Família Revit com as peças cortadas umas nas outras. Se houver laje embaixo, a tesoura apoia nela.</p></div>
+      <div class="cartao"><h3>Rufos metálicos</h3><p>Colocados sozinhos onde o telhado encosta em parede ou platibanda mais alta, com a metragem de cada trecho.</p></div>
+      <div class="cartao"><h3>Calhas de alumínio</h3><p>De 15x10 a 50x25 cm. Clique nas bordas e a telha avança por cima; terças e tesouras se ajustam e os cantos fecham em meia-esquadria.</p></div>
+      <div class="cartao"><h3>Quantitativos prontos</h3><p>Tabela com telhas, cumeeira, tesouras, terças, rufos e calhas por telhado. É só colocar na folha.</p></div>
+    </div>
+    <div class="cartao" style="margin-top:18px">
+      <h3>Mudou o projeto? Ele refaz sozinho.</h3>
+      <p>Clique no telhado, use o botão <b>Editar perímetro do telhado</b>, mude o contorno e confirme: telhas, terças, tesouras, rufos, calhas e tabela são refeitos com as mesmas opções. Funciona com 1, 2 ou 4 águas, em L, T, U ou formato irregular, com beiral ou embutido em platibanda. Testado em mais de 100 configurações de telhado antes do lançamento.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa">
+  <div class="caixa">
+    <h2>Requisitos</h2>
+    <p class="intro">Instala em dois cliques, sem administrador.</p>
+    <div class="lista-req">
+      <div><b>Revit 2025 ou 2026</b>versões anteriores não são suportadas</div>
+      <div><b>Windows 10 ou 11</b>o Revit só roda no Windows</div>
+      <div><b>Nada mais</b>sem pyRevit, Dynamo ou outros programas</div>
+      <div><b>Sem internet para usar</b>a licença é conferida no próprio computador</div>
+    </div>
+  </div>
+</section>
+
+<section id="comprar">
+  <div class="caixa">
+    <h2>Comprar</h2>
+    <p class="intro">Pagamento único pelo Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal.</p>
+    <div class="aviso-config" id="aviso-config" hidden>Página em configuração: preencha o bloco CONFIG no início do arquivo index.html (preço, chave Pix, nome, cidade, WhatsApp e e-mail).</div>
+    <div class="compra">
+      <div class="cartao qr">
+        <div class="num">1</div>
+        <h3>Pague <span class="valor-preco">R$ --</span> pelo Pix</h3>
+        <p>Aponte a câmera do app do banco para o QR code ou use o "copia e cola".</p>
+        <div class="img" id="qr" style="margin-top:14px"></div>
+        <textarea class="copia" id="copia" readonly aria-label="Pix copia e cola"></textarea>
+        <button class="botao contorno" id="btn-copiar" type="button">Copiar código Pix</button><span class="copiado" id="ok-copia">Copiado!</span>
+      </div>
+      <div class="cartao">
+        <div class="num">2</div>
+        <h3>Envie o comprovante</h3>
+        <p style="margin-bottom:16px">Mande o comprovante com o seu <b>nome completo</b> e <b>e-mail</b>. O nome vai na sua licença.</p>
+        <a class="botao verde" id="btn-whats" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        <p style="margin-top:14px;font-size:14px" id="linha-email">ou por e-mail: <a id="link-email" href="#"></a></p>
+      </div>
+      <div class="cartao">
+        <div class="num">3</div>
+        <h3>Receba a sua chave</h3>
+        <p>Você recebe a chave de licença e as instruções. Baixe o plugin aqui embaixo, instale e cole a chave na primeira vez que abrir o Telhado Completo.</p>
+        <p style="margin-top:12px;font-size:14px;color:var(--suave)">Você tem 7 dias para desistir e pedir o dinheiro de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="baixar" style="padding-top:0">
+  <div class="caixa">
+    <div class="baixar">
+      <div>
+        <h2>Já comprou? Baixe o plugin</h2>
+        <p>Instalador, desinstalador e manual em PDF. Na primeira vez que usar, o plugin pede a sua chave de licença.</p>
+      </div>
+      <a class="botao" id="btn-baixar" href="download/TelhadoCompleto-2.2.0.zip" download>Baixar o Telhado Completo</a>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas" style="padding-top:0">
+  <div class="caixa">
+    <h2>Dúvidas</h2>
+    <p class="intro">Se a sua dúvida não estiver aqui, mande uma mensagem no WhatsApp ou no e-mail da seção Comprar.</p>
+    <details><summary>Funciona no Revit 2024 ou anterior?</summary><p>Não. O plugin funciona no Revit 2025 e 2026.</p></details>
+    <details><summary>Funciona no Mac?</summary><p>Não. O Revit só roda no Windows, e o plugin também.</p></details>
+    <details><summary>Preciso saber programar ou instalar outra coisa?</summary><p>Não. É só rodar o instalador e usar os botões da aba "Telhado".</p></details>
+    <details><summary>Posso usar em mais de um computador?</summary><p>Sim, nos seus computadores. A chave é pessoal e traz o seu nome: não compartilhe.</p></details>
+    <details><summary>Os elementos ficam no projeto se eu desinstalar?</summary><p>Sim. Telhas, terças, tesouras, rufos, calhas e a tabela continuam no projeto normalmente.</p></details>
+    <details><summary>Quanto tempo leva para receber a chave?</summary><p>Assim que o pagamento é conferido. Envie o comprovante com o seu nome completo e e-mail para agilizar.</p></details>
+    <details><summary>E se eu desistir?</summary><p>Você tem 7 dias a partir da compra para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="caixa">Telhado Completo para Revit &middot; Revit e Autodesk são marcas da Autodesk, Inc.; este plugin não é afiliado à Autodesk.</div>
+</footer>
+
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  // ---------- Pix "copia e cola" (BR Code estático, padrão do Banco Central) ----------
+  function semAcento(s) {
+    return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().trim();
+  }
+  function campo(id, valor) {
+    var t = String(valor.length);
+    return id + (t.length < 2 ? "0" + t : t) + valor;
+  }
+  function crc16(s) {
+    var crc = 0xFFFF;
+    for (var i = 0; i < s.length; i++) {
+      crc ^= s.charCodeAt(i) << 8;
+      for (var j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+    }
+    return ("0000" + crc.toString(16).toUpperCase()).slice(-4);
+  }
+  function brCode(chave, nome, cidade, valor) {
+    var conta = campo("00", "br.gov.bcb.pix") + campo("01", chave.trim());
+    var s = campo("00", "01") + campo("26", conta) + campo("52", "0000") + campo("53", "986");
+    if (valor > 0) s += campo("54", valor.toFixed(2));
+    s += campo("58", "BR") + campo("59", semAcento(nome).slice(0, 25)) + campo("60", semAcento(cidade).slice(0, 15));
+    s += campo("62", campo("05", "***")) + "6304";
+    return s + crc16(s);
+  }
+  window.brCode = brCode;     // para conferir no console
+
+  // ---------- desenho: telha ondulada apoiada nas terças, dos dois lados ----------
+  (function () {
+    var g = document.getElementById("telhas");
+    var A = [40, 190], B = [210, 86];
+    var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy);
+    var u = [dx / L, dy / L], n = [u[1], -u[0]];            // n = para cima da água
+    if (n[1] > 0) n = [-n[0], -n[1]];
+    var off = 12, amp = 3, passo = 12, ini = -14, fim = L - 8;
+    ["", "espelho"].forEach(function (lado) {
+      var d = "";
+      for (var s = ini; s <= fim; s += 1.5) {
+        var w = off + amp * Math.sin(2 * Math.PI * s / passo);
+        var x = A[0] + u[0] * s + n[0] * w, y = A[1] + u[1] * s + n[1] * w;
+        if (lado) x = 420 - x;
+        d += (d ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      }
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      g.appendChild(p);
+    });
+  })();
+
+  var c = CONFIG;
+  var precoTxt = c.preco > 0 ? "R$ " + c.preco.toFixed(2).replace(".", ",") : "R$ --";
+  document.querySelectorAll(".valor-preco").forEach(function (e) { e.textContent = precoTxt; });
+  document.getElementById("btn-baixar").href = c.arquivo;
+
+  var pronto = c.preco > 0 && c.chavePix && c.nomeRecebedor && c.cidade && (c.whatsapp || c.email);
+  if (!pronto) document.getElementById("aviso-config").hidden = false;
+
+  if (c.chavePix && c.nomeRecebedor && c.cidade) {
+    var codigo = brCode(c.chavePix, c.nomeRecebedor, c.cidade, c.preco);
+    document.getElementById("copia").value = codigo;
+    var qr = qrcode(0, "M");
+    qr.addData(codigo);
+    qr.make();
+    document.getElementById("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  document.getElementById("btn-copiar").onclick = function () {
+    var t = document.getElementById("copia");
+    t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.resolve(document.execCommand("copy")))
+      .then(function () {
+        var ok = document.getElementById("ok-copia");
+        ok.classList.add("on");
+        setTimeout(function () { ok.classList.remove("on"); }, 2000);
+      });
+  };
+
+  var msg = "Olá! Paguei o Pix do Telhado Completo (" + precoTxt + ").\nNome completo: \nE-mail: \nSegue o comprovante:";
+  var w = document.getElementById("btn-whats");
+  if (c.whatsapp) w.href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+  else w.style.display = "none";
+  if (c.email) {
+    var le = document.getElementById("link-email");
+    le.textContent = c.email;
+    le.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Comprovante - Telhado Completo") + "&body=" + encodeURIComponent(msg);
+  } else {
+    document.getElementById("linha-email").style.display = "none";
+  }
+})();
+</script>
+</body>
+</html>
