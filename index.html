@@ -16,7 +16,7 @@ var CONFIG = {
   cidade: "CRICIUMA",             // sua cidade (até 15 letras)
   whatsapp: "5551999418166",           // só números com DDI e DDD, ex.: 5551999999999
   email: "guilhermeevaldt2004@gmail.com",              // e-mail para receber comprovantes
-  arquivo: "download/TelhadoCompleto-2.3.0.zip"
+  arquivo: "download/Instalar-TelhadoCompleto-2.3.0.exe"
 };
 </script>
 <style>
@@ -78,6 +78,8 @@ var CONFIG = {
   .baixar { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--tinta); color: #fff; border-radius: 14px; padding: 30px 34px; }
   .baixar h2 { color: #fff; }
   .baixar p { color: #c9ced4; margin: 0; }
+  .baixar p + p { margin-top: 10px; }
+  .baixar a:not(.botao) { color: #fff; }
   details { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 0 18px; margin-bottom: 10px; }
   summary { cursor: pointer; font-weight: 600; color: var(--tinta); padding: 15px 0; }
   details p { margin: 0 0 15px; }
@@ -225,9 +227,10 @@ var CONFIG = {
     <div class="baixar">
       <div>
         <h2>Já comprou? Baixe o plugin</h2>
-        <p>Instalador, desinstalador e manual em PDF. Na primeira vez que usar, o plugin pede a sua chave de licença.</p>
+        <p>Baixe o instalador, feche o Revit e dê dois cliques nele. Na primeira vez que usar, o plugin pede a sua chave de licença.</p>
+        <p style="font-size:14px;opacity:.8">Se aparecer "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Para desinstalar: Configurações do Windows &gt; Aplicativos instalados &gt; Telhado Completo. <a href="download/Manual-TelhadoCompleto.pdf" target="_blank">Manual de instalação e uso (PDF)</a>.</p>
       </div>
-      <a class="botao" id="btn-baixar" href="download/TelhadoCompleto-2.3.0.zip" download>Baixar o Telhado Completo</a>
+      <a class="botao" id="btn-baixar" href="download/Instalar-TelhadoCompleto-2.3.0.exe" download>Baixar o Telhado Completo</a>
     </div>
   </div>
 </section>
