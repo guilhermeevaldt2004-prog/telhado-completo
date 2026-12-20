@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Telhado Completo para Revit</title>
 <meta name="description" content="Plugin para Revit: desenhe o perímetro e gere telhas, terças, tesouras, rufos, calhas e quantitativos em um clique.">
+<meta property="og:title" content="Telhado Completo para Revit">
+<meta property="og:description" content="Telhado com madeiramento em poucos cliques no Revit. R$ 49,90, pagamento único via Pix.">
+<meta property="og:image" content="https://guilhermeevaldt2004-prog.github.io/telhado-completo/midia/poster.jpg">
+<meta property="og:type" content="website">
 <script>
 /* =====================================================================
    PREENCHA AQUI os seus dados (só isto precisa mudar na página)
@@ -16,7 +20,9 @@ var CONFIG = {
   cidade: "CRICIUMA",             // sua cidade (até 15 letras)
   whatsapp: "5551999418166",           // só números com DDI e DDD, ex.: 5551999999999
   email: "guilhermeevaldt2004@gmail.com",              // e-mail para receber comprovantes
-  arquivo: "download/Instalar-TelhadoCompleto-2.3.1.exe"
+  arquivo: "download/Instalar-TelhadoCompleto-2.3.1.exe",
+  instagramVideo: "https://www.instagram.com/reel/DhJp7wmuHFm/",   // vídeo completo do plugin funcionando
+  pixelMeta: "1351550517092619"                 // ID do Pixel da Meta (só números). Vazio = sem Pixel
 };
 </script>
 <style>
@@ -53,10 +59,6 @@ var CONFIG = {
   .botao.verde:hover { background: #17603c; }
   .botao.contorno { background: #fff; color: var(--tinta); border: 1.5px solid var(--linha); }
   .botao.contorno:hover { border-color: var(--suave); }
-  .desenho { background: #20252b; border: 1px solid #2e353d; border-radius: 14px; padding: 18px; }
-  .desenho svg { width: 100%; height: auto; display: block; }
-  .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #aeb5bd; margin-top: 10px; }
-  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   section { padding: 64px 0; }
   h2 { font-size: 30px; color: var(--tinta); margin: 0 0 8px; line-height: 1.2; }
   .intro { color: var(--suave); margin: 0 0 34px; font-size: 17px; max-width: 44em; }
@@ -86,7 +88,33 @@ var CONFIG = {
   footer { padding: 34px 0 48px; color: var(--suave); font-size: 14px; }
   .copiado { color: var(--verde); font-size: 14px; margin-left: 10px; opacity: 0; transition: opacity .2s; }
   .copiado.on { opacity: 1; }
+  .video-demo { background: #20252b; border: 1px solid #2e353d; border-radius: 14px; overflow: hidden; }
+  .video-demo video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #20252b; }
+  .video-demo .rodape-video { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; font-size: 13px; color: #aeb5bd; }
+  .video-demo .rodape-video a { color: #f0a46b; text-decoration: none; font-weight: 600; }
+  .garantia { display: inline-flex; align-items: center; gap: 8px; background: rgba(31,122,77,.18); color: #bfe8d2; border: 1px solid rgba(31,122,77,.55); border-radius: 999px; padding: 6px 14px; font-size: 14px; margin-bottom: 20px; }
+  .garantia b { color: #fff; }
+  .botao.zap { background: transparent; border: 1.5px solid #2f9e63; color: #fff; margin-left: 10px; }
+  .botao.zap:hover { background: rgba(47,158,99,.18); }
+  .antes-depois { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 34px; }
+  .antes-depois figure { margin: 0; background: #fff; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+  .antes-depois img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  .antes-depois figcaption { padding: 10px 14px; font-size: 14px; color: var(--texto); }
+  .antes-depois figcaption b { color: var(--tinta); }
+  .zap-flutuante { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 8px; background: #25d366; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .zap-flutuante[hidden] { display: none; }
+  .zap-flutuante svg { width: 22px; height: 22px; flex: none; }
+  .so-celular { display: none; }
+  @media (max-width: 860px), (pointer: coarse) {
+    .qr .img { display: none !important; }
+    .so-pc { display: none; }
+    .so-celular { display: block; }
+  }
   @media (max-width: 860px) {
+    .antes-depois { grid-template-columns: 1fr; }
+    .botao.zap { margin: 10px 0 0; }
+    .zap-flutuante span { display: none; }
+    .zap-flutuante { padding: 14px; }
     .heroi .caixa, .grade, .compra { grid-template-columns: 1fr; }
     .lista-req { grid-template-columns: 1fr 1fr; }
     .heroi h1 { font-size: 34px; }
@@ -112,49 +140,14 @@ var CONFIG = {
       <h1>Desenhe o perímetro. O telhado completo sai em um clique.</h1>
       <p>Telhas com as ondas, terças, tesouras de madeira, rufos, calhas e a tabela de quantitativos, cada parte como um elemento separado no seu modelo.</p>
       <div class="preco" id="preco-topo">Licença pessoal por <b class="valor-preco">R$ --</b> &middot; pagamento único via Pix</div>
-      <a class="botao" href="#comprar">Comprar com Pix</a><a class="botao claro" href="#recursos">Ver o que ele faz</a>
+      <div class="garantia">&#10003; <span><b>Garantia de 7 dias:</b> não gostou, devolvemos o dinheiro</span></div><br>
+      <a class="botao" id="btn-comprar-topo" href="#comprar">Comprar com Pix</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
     </div>
-    <div class="desenho" aria-label="Desenho esquemático de um telhado gerado pelo plugin">
-      <svg viewBox="0 0 420 250" role="img">
-        <!-- parede/platibanda -->
-        <rect x="18" y="128" width="16" height="104" fill="#4a525b"/>
-        <rect x="386" y="128" width="16" height="104" fill="#4a525b"/>
-        <!-- tesoura -->
-        <g stroke="#d9a066" stroke-width="5" stroke-linecap="round" fill="none">
-          <line x1="40" y1="196" x2="380" y2="196"/>
-          <line x1="40" y1="190" x2="210" y2="86"/>
-          <line x1="380" y1="190" x2="210" y2="86"/>
-          <line x1="210" y1="90" x2="210" y2="194"/>
-          <line x1="125" y1="140" x2="125" y2="194"/><line x1="295" y1="140" x2="295" y2="194"/>
-          <line x1="125" y1="194" x2="210" y2="92"/><line x1="295" y1="194" x2="210" y2="92"/>
-        </g>
-        <!-- terças -->
-        <g fill="#b9804a">
-          <rect x="62" y="166" width="12" height="10" transform="rotate(-31 68 171)"/>
-          <rect x="104" y="141" width="12" height="10" transform="rotate(-31 110 146)"/>
-          <rect x="146" y="116" width="12" height="10" transform="rotate(-31 152 121)"/>
-          <rect x="188" y="91" width="12" height="10" transform="rotate(-31 194 96)"/>
-          <rect x="346" y="166" width="12" height="10" transform="rotate(31 352 171)"/>
-          <rect x="304" y="141" width="12" height="10" transform="rotate(31 310 146)"/>
-          <rect x="262" y="116" width="12" height="10" transform="rotate(31 268 121)"/>
-          <rect x="220" y="91" width="12" height="10" transform="rotate(31 226 96)"/>
-        </g>
-        <!-- telha ondulada -->
-        <g id="telhas" stroke="#e8e4dc" stroke-width="3.5" fill="none" stroke-linejoin="round"></g>
-        <!-- cumeeira -->
-        <path d="M193 79 L210 67 L227 79" stroke="#f0a46b" stroke-width="5" fill="none" stroke-linejoin="round"/>
-        <!-- calhas -->
-        <path d="M36 176 v16 h20 v-16" stroke="#c9ced4" stroke-width="3" fill="none"/>
-        <path d="M384 176 v16 h-20 v-16" stroke="#c9ced4" stroke-width="3" fill="none"/>
-        <!-- rufos -->
-        <path d="M18 126 h18 v40" stroke="#8fb3d9" stroke-width="3" fill="none"/>
-        <path d="M402 126 h-18 v40" stroke="#8fb3d9" stroke-width="3" fill="none"/>
-      </svg>
-      <div class="legenda">
-        <span><i style="background:#e8e4dc"></i>Telhas</span><span><i style="background:#f0a46b"></i>Cumeeira</span>
-        <span><i style="background:#b9804a"></i>Terças</span><span><i style="background:#d9a066"></i>Tesouras</span>
-        <span><i style="background:#c9ced4"></i>Calhas</span><span><i style="background:#8fb3d9"></i>Rufos</span>
-      </div>
+    <div class="video-demo">
+      <video autoplay muted loop playsinline preload="metadata" poster="midia/poster.jpg" aria-label="Vídeo: o telhado do Revit sendo transformado em telhas, terças e tesouras pelo plugin">
+        <source src="midia/demo.mp4" type="video/mp4">
+      </video>
+      <div class="rodape-video"><span>Modelo real no Revit, gerado pelo plugin</span><a id="link-insta" href="#" target="_blank" rel="noopener">Ver vídeo completo &#9654;</a></div>
     </div>
   </div>
 </div>
@@ -163,6 +156,10 @@ var CONFIG = {
   <div class="caixa">
     <h2>Tudo o que o telhado precisa, gerado para você</h2>
     <p class="intro">Desenhe o telhado normalmente com "Telhado por perímetro", clique em <b>Telhado Completo</b>, escolha as opções e pronto. Cada parte vira um elemento próprio, com material e quantidade.</p>
+    <div class="antes-depois">
+      <figure><img src="midia/antes.jpg" alt="Telhado do Revit antes do plugin: só uma laje lisa" loading="lazy" width="960" height="540"><figcaption><b>Antes:</b> o telhado do Revit, uma laje lisa</figcaption></figure>
+      <figure><img src="midia/pronto.jpg" alt="O mesmo telhado depois do plugin, com telhas onduladas, terças e tesouras" loading="lazy" width="960" height="540"><figcaption><b>Depois:</b> telhas, terças e tesouras de verdade no modelo</figcaption></figure>
+    </div>
     <div class="grade">
       <div class="cartao"><h3>Telhas com as ondas</h3><p>Fibrocimento 6 mm, metálica TP40, termoacústica TP40 + 30 mm, cerâmica colonial, cerâmica portuguesa/romana e concreto. Com cumeeira e espigões.</p></div>
       <div class="cartao"><h3>Terças</h3><p>Seções 6x12 a 8x20, no espaçamento que você escolher: distribuído por igual ou em distância fixa.</p></div>
@@ -194,16 +191,17 @@ var CONFIG = {
 <section id="comprar">
   <div class="caixa">
     <h2>Comprar</h2>
-    <p class="intro">Pagamento único pelo Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal.</p>
+    <p class="intro">Pagamento único pelo Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal. <b>Garantia de 7 dias:</b> se não gostar, devolvemos o dinheiro.</p>
     <div class="aviso-config" id="aviso-config" hidden>Página em configuração: preencha o bloco CONFIG no início do arquivo index.html (preço, chave Pix, nome, cidade, WhatsApp e e-mail).</div>
     <div class="compra">
       <div class="cartao qr">
         <div class="num">1</div>
         <h3>Pague <span class="valor-preco">R$ --</span> pelo Pix</h3>
-        <p>Aponte a câmera do app do banco para o QR code ou use o "copia e cola".</p>
+        <p class="so-pc">Aponte a câmera do app do banco para o QR code ou use o "copia e cola".</p>
+        <p class="so-celular">Toque em <b>Copiar código Pix</b>, abra o app do seu banco e cole em <b>Pix &gt; Pix Copia e Cola</b>.</p>
         <div class="img" id="qr" style="margin-top:14px"></div>
+        <button class="botao contorno" id="btn-copiar" type="button" style="margin-top:14px">Copiar código Pix</button><span class="copiado" id="ok-copia">Copiado!</span>
         <textarea class="copia" id="copia" readonly aria-label="Pix copia e cola"></textarea>
-        <button class="botao contorno" id="btn-copiar" type="button">Copiar código Pix</button><span class="copiado" id="ok-copia">Copiado!</span>
       </div>
       <div class="cartao">
         <div class="num">2</div>
@@ -253,6 +251,11 @@ var CONFIG = {
   <div class="caixa">Telhado Completo para Revit &middot; Revit e Autodesk são marcas da Autodesk, Inc.; este plugin não é afiliado à Autodesk.</div>
 </footer>
 
+<a class="zap-flutuante" id="zap-flutuante" href="#" target="_blank" rel="noopener" hidden aria-label="Tirar dúvida no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.3 16 26.3zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+  <span>Dúvidas? WhatsApp</span>
+</a>
+
 <script src="qrcode.js"></script>
 <script>
 (function () {
@@ -281,28 +284,6 @@ var CONFIG = {
     return s + crc16(s);
   }
   window.brCode = brCode;     // para conferir no console
-
-  // ---------- desenho: telha ondulada apoiada nas terças, dos dois lados ----------
-  (function () {
-    var g = document.getElementById("telhas");
-    var A = [40, 190], B = [210, 86];
-    var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.sqrt(dx * dx + dy * dy);
-    var u = [dx / L, dy / L], n = [u[1], -u[0]];            // n = para cima da água
-    if (n[1] > 0) n = [-n[0], -n[1]];
-    var off = 12, amp = 3, passo = 12, ini = -14, fim = L - 8;
-    ["", "espelho"].forEach(function (lado) {
-      var d = "";
-      for (var s = ini; s <= fim; s += 1.5) {
-        var w = off + amp * Math.sin(2 * Math.PI * s / passo);
-        var x = A[0] + u[0] * s + n[0] * w, y = A[1] + u[1] * s + n[1] * w;
-        if (lado) x = 420 - x;
-        d += (d ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
-      }
-      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      p.setAttribute("d", d);
-      g.appendChild(p);
-    });
-  })();
 
   var c = CONFIG;
   var precoTxt = c.preco > 0 ? "R$ " + c.preco.toFixed(2).replace(".", ",") : "R$ --";
@@ -342,6 +323,37 @@ var CONFIG = {
   } else {
     document.getElementById("linha-email").style.display = "none";
   }
+
+  // ---------- WhatsApp para tirar dúvida (topo e botão flutuante) ----------
+  var msgDuvida = "Olá! Vi o Telhado Completo para Revit e tenho uma dúvida:";
+  var zap = document.getElementById("zap-flutuante"), duvida = document.getElementById("btn-duvida");
+  if (c.whatsapp) {
+    var linkDuvida = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msgDuvida);
+    zap.href = linkDuvida; duvida.href = linkDuvida; zap.hidden = false;
+  } else {
+    duvida.style.display = "none";
+  }
+  var insta = document.getElementById("link-insta");
+  if (c.instagramVideo) insta.href = c.instagramVideo; else insta.style.display = "none";
+
+  // ---------- Pixel da Meta: mede visitas e cliques de compra (só se CONFIG.pixelMeta estiver preenchido) ----------
+  function evento(nome, dados) { if (window.fbq) window.fbq("track", nome, dados || {}); }
+  if (/^\d+$/.test(c.pixelMeta || "")) {
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", c.pixelMeta);
+    window.fbq("track", "PageView");
+  }
+  var valor = { value: c.preco, currency: "BRL" };
+  document.getElementById("btn-comprar-topo").addEventListener("click", function () { evento("ViewContent", valor); });
+  document.getElementById("btn-copiar").addEventListener("click", function () { evento("InitiateCheckout", valor); });
+  w.addEventListener("click", function () { evento("Purchase", valor); });
+  document.getElementById("link-email").addEventListener("click", function () { evento("Purchase", valor); });
+  zap.addEventListener("click", function () { evento("Contact"); });
+  duvida.addEventListener("click", function () { evento("Contact"); });
 })();
 </script>
 </body>
