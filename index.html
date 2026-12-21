@@ -50,6 +50,8 @@ var CONFIG = {
   .heroi p { color: #c9ced4; font-size: 18px; margin: 0 0 26px; max-width: 34em; }
   .preco { font-size: 15px; color: #c9ced4; margin-bottom: 18px; }
   .preco b { font-size: 30px; color: #fff; margin-left: 6px; }
+  .promo { display: inline-block; background: #c0392b; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; margin-bottom: 8px; }
+  .preco s { color: #a4abb3; font-size: 19px; margin: 0 4px; text-decoration-color: #e0533f; text-decoration-thickness: 2px; }
   .botao { display: inline-block; background: var(--laranja); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 8px; border: 0; font-size: 16px; cursor: pointer; font-family: inherit; }
   .botao:hover { background: var(--laranja-esc); }
   .botao { white-space: nowrap; }
@@ -145,7 +147,7 @@ var CONFIG = {
       <div class="rotulo">Plugin para Autodesk Revit</div>
       <h1>Desenhe o perímetro. O telhado completo sai em um clique.</h1>
       <p>Telhas com as ondas, terças, tesouras de madeira, rufos, calhas e a tabela de quantitativos, cada parte como um elemento separado no seu modelo.</p>
-      <div class="preco" id="preco-topo">Acesso vitalício por <b class="valor-preco">R$ --</b> &middot; pagamento único no cartão ou Pix</div>
+      <div class="preco" id="preco-topo"><span class="promo">Promoção de lançamento</span><br>Acesso vitalício: de <s>R$ 250,00</s> por <b class="valor-preco">R$ --</b><br>pagamento único no cartão ou Pix</div>
       <div class="garantia">&#10003; <span><b>Garantia de 7 dias:</b> não gostou, devolvemos o dinheiro</span></div><br>
       <a class="botao" id="btn-comprar-topo" href="#comprar">Comprar agora</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
     </div>
@@ -197,7 +199,7 @@ var CONFIG = {
 <section id="comprar">
   <div class="caixa">
     <h2>Comprar</h2>
-    <p class="intro">Pagamento único, no cartão ou no Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal. <b>Garantia de 7 dias:</b> se não gostar, devolvemos o dinheiro.</p>
+    <p class="intro"><b>Promoção de lançamento:</b> de <s>R$ 250,00</s> por <b>R$ 49,90</b>. Pagamento único, no cartão ou no Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal. <b>Garantia de 7 dias:</b> se não gostar, devolvemos o dinheiro.</p>
     <div class="opcao-cartao" id="opcao-cartao" hidden>
       <div>
         <h3>Cartão de crédito em até 12x, boleto ou Pix</h3>
