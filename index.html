@@ -113,6 +113,26 @@ var CONFIG = {
   .zap-flutuante[hidden] { display: none; }
   .zap-flutuante svg { width: 22px; height: 22px; flex: none; }
   .so-celular { display: none; }
+  .abas-ex { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .abas-ex button { font: inherit; font-size: 15px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--linha); background: #fff; color: var(--tinta); cursor: pointer; }
+  .abas-ex button:hover { border-color: var(--suave); }
+  .abas-ex button[aria-selected="true"] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .comparar { position: relative; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: #fff; aspect-ratio: 16 / 10; user-select: none; }
+  .comparar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lado-antes { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+  .divisa { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--laranja); pointer-events: none; }
+  .divisa span { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--laranja); box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .divisa span::before { content: "\2039\00a0\203A"; position: absolute; inset: 0; color: #fff; font-weight: 700; font-size: 20px; line-height: 38px; text-align: center; }
+  .comparar input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .comparar:focus-within .divisa span { outline: 3px solid #f0a46b; outline-offset: 2px; }
+  .selo { position: absolute; top: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(22,25,29,.78); color: #fff; font-size: 13px; font-weight: 600; pointer-events: none; }
+  .selo.esq { left: 12px; } .selo.dir { right: 12px; }
+  .legenda-ex { margin: 12px 0 0; color: var(--suave); font-size: 15px; }
+  .cartao.com-foto { padding: 0; overflow: hidden; }
+  .cartao.com-foto img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--linha); }
+  .cartao.com-foto img.topo { object-position: top; }
+  .cartao.com-foto h3 { margin: 16px 20px 6px; }
+  .cartao.com-foto p { margin: 0 20px 20px; }
   @media (max-width: 860px), (pointer: coarse) {
     .qr .img { display: none !important; }
     .so-pc { display: none; }
@@ -137,7 +157,7 @@ var CONFIG = {
 <header>
   <div class="caixa">
     <div class="marca">Telhado <span>Completo</span></div>
-    <nav><a href="#recursos">O que faz</a><a href="#comprar">Comprar</a><a href="#baixar">Baixar</a><a href="#duvidas">Dúvidas</a></nav>
+    <nav><a href="#exemplos">Exemplos</a><a href="#recursos">O que faz</a><a href="#comprar">Comprar</a><a href="#baixar">Baixar</a><a href="#duvidas">Dúvidas</a></nav>
   </div>
 </header>
 
@@ -160,21 +180,38 @@ var CONFIG = {
   </div>
 </div>
 
-<section id="recursos">
+<section id="exemplos">
+  <div class="caixa">
+    <h2>Antes e depois</h2>
+    <p class="intro">Imagens do Revit: à esquerda o telhado comum, à direita o mesmo telhado depois de um clique no plugin. Arraste a barra para comparar.</p>
+    <div class="abas-ex" role="tablist" aria-label="Escolha o exemplo">
+      <button type="button" role="tab" aria-selected="true" data-ex="duas">2 águas com beiral</button>
+      <button type="button" role="tab" aria-selected="false" data-ex="quatro">4 águas</button>
+      <button type="button" role="tab" aria-selected="false" data-ex="uma">1 água</button>
+      <button type="button" role="tab" aria-selected="false" data-ex="plat">Embutido em platibanda</button>
+    </div>
+    <div class="comparar" id="comparar">
+      <img id="ex-depois" src="midia/exemplos/duas-depois.jpg" alt="Depois do plugin" width="1400" height="875">
+      <div class="lado-antes" id="lado-antes"><img id="ex-antes" src="midia/exemplos/duas-antes.jpg" alt="Antes do plugin" width="1400" height="875"></div>
+      <span class="selo esq">Antes</span><span class="selo dir">Depois</span>
+      <div class="divisa" id="divisa"><span></span></div>
+      <input type="range" min="0" max="100" value="50" id="deslizar" aria-label="Arraste para comparar antes e depois">
+    </div>
+    <p class="legenda-ex" id="legenda-ex"></p>
+  </div>
+</section>
+
+<section id="recursos" style="padding-top:0">
   <div class="caixa">
     <h2>Tudo o que o telhado precisa, gerado para você</h2>
     <p class="intro">Desenhe o telhado normalmente com "Telhado por perímetro", clique em <b>Telhado Completo</b>, escolha as opções e pronto. Cada parte vira um elemento próprio, com material e quantidade.</p>
-    <div class="antes-depois">
-      <figure><img src="midia/antes.jpg" alt="Telhado do Revit antes do plugin: só uma laje lisa" loading="lazy" width="960" height="540"><figcaption><b>Antes:</b> o telhado do Revit, uma laje lisa</figcaption></figure>
-      <figure><img src="midia/pronto.jpg" alt="O mesmo telhado depois do plugin, com telhas onduladas, terças e tesouras" loading="lazy" width="960" height="540"><figcaption><b>Depois:</b> telhas, terças e tesouras de verdade no modelo</figcaption></figure>
-    </div>
     <div class="grade">
-      <div class="cartao"><h3>Telhas com as ondas</h3><p>Fibrocimento 6 mm, metálica TP40, termoacústica TP40 + 30 mm, cerâmica colonial, cerâmica portuguesa/romana e concreto. Com cumeeira e espigões.</p></div>
-      <div class="cartao"><h3>Terças</h3><p>Seções 6x12 a 8x20, no espaçamento que você escolher: distribuído por igual ou em distância fixa.</p></div>
-      <div class="cartao"><h3>Tesouras de madeira</h3><p>Família Revit com as peças cortadas umas nas outras. Se houver laje embaixo, a tesoura apoia nela.</p></div>
-      <div class="cartao"><h3>Rufos metálicos</h3><p>Colocados sozinhos onde o telhado encosta em parede ou platibanda mais alta, com a metragem de cada trecho.</p></div>
-      <div class="cartao"><h3>Calhas de alumínio</h3><p>De 15x10 a 50x25 cm. Clique nas bordas e a telha avança por cima; terças e tesouras se ajustam e os cantos fecham em meia-esquadria.</p></div>
-      <div class="cartao"><h3>Quantitativos prontos</h3><p>Tabela com telhas, cumeeira, tesouras, terças, rufos e calhas por telhado. É só colocar na folha.</p></div>
+      <div class="cartao com-foto"><img src="midia/exemplos/det-telhas.jpg" alt="Telhas de fibrocimento onduladas com cumeeira, geradas pelo plugin no Revit" loading="lazy" width="1400" height="875"><h3>Telhas com as ondas</h3><p>Fibrocimento 6 mm, metálica TP40, termoacústica TP40 + 30 mm, cerâmica colonial, cerâmica portuguesa/romana e concreto. Com cumeeira e espigões.</p></div>
+      <div class="cartao com-foto"><img src="midia/exemplos/det-tercas.jpg" alt="Terças de madeira apoiadas nas tesouras, com as terças do beiral" loading="lazy" width="1400" height="875"><h3>Terças</h3><p>Seções 6x12 a 8x20, no espaçamento que você escolher: distribuído por igual ou em distância fixa.</p></div>
+      <div class="cartao com-foto"><img src="midia/exemplos/det-tesouras.jpg" alt="Tesouras de madeira apoiadas na laje, geradas pelo plugin" loading="lazy" width="1400" height="875"><h3>Tesouras de madeira</h3><p>Família Revit com as peças cortadas umas nas outras. Se houver laje embaixo, a tesoura apoia nela.</p></div>
+      <div class="cartao com-foto"><img src="midia/exemplos/det-rufos.jpg" alt="Rufo metálico onde o telhado encosta na platibanda" loading="lazy" width="1400" height="875"><h3>Rufos metálicos</h3><p>Colocados sozinhos onde o telhado encosta em parede ou platibanda mais alta, com a metragem de cada trecho.</p></div>
+      <div class="cartao com-foto"><img src="midia/exemplos/det-calha.jpg" alt="Calha de alumínio na ponta do beiral, com a telha avançando por cima" loading="lazy" width="1400" height="875"><h3>Calhas de alumínio</h3><p>De 15x10 a 50x25 cm. Clique nas bordas e a telha avança por cima; terças e tesouras se ajustam e os cantos fecham em meia-esquadria.</p></div>
+      <div class="cartao com-foto"><img class="topo" src="midia/exemplos/quantitativos.jpg" alt="Trecho da tabela de quantitativos gerada pelo plugin no Revit" loading="lazy" width="1400" height="1439"><h3>Quantitativos prontos</h3><p>Tabela com telhas, cumeeira, tesouras, terças, rufos e calhas por telhado. É só colocar na folha.</p></div>
     </div>
     <div class="cartao" style="margin-top:18px">
       <h3>Mudou o projeto? Ele refaz sozinho.</h3>
@@ -377,6 +414,33 @@ var CONFIG = {
     document.getElementById("ou-pix").hidden = false;
     bc.addEventListener("click", function () { evento("InitiateCheckout", { value: c.preco, currency: "BRL", content_name: "cartao" }); });
   }
+  // ---------- antes e depois (imagens reais do Revit) ----------
+  var EXEMPLOS = {
+    duas:   "Duas águas com beiral de 60 cm, telha de fibrocimento, cumeeira e calha nas duas bordas baixas.",
+    quatro: "Quatro águas com beiral de 60 cm, telha cerâmica colonial, cumeeira e espigões.",
+    uma:    "Uma água com beiral de 50 cm, telha termoacústica e calha na borda baixa.",
+    plat:   "Telhado embutido em platibanda, duas águas a 10%, telha metálica TP40, calhas e rufos."
+  };
+  var dep = document.getElementById("ex-depois"), ant = document.getElementById("ex-antes");
+  var ladoAntes = document.getElementById("lado-antes"), divisa = document.getElementById("divisa");
+  var desl = document.getElementById("deslizar"), legEx = document.getElementById("legenda-ex");
+  function mover() {
+    var v = desl.value;
+    ladoAntes.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+    divisa.style.left = v + "%";
+  }
+  desl.addEventListener("input", mover);
+  var abas = document.querySelectorAll(".abas-ex button");
+  function escolher(id) {
+    dep.src = "midia/exemplos/" + id + "-depois.jpg";
+    ant.src = "midia/exemplos/" + id + "-antes.jpg";
+    legEx.textContent = EXEMPLOS[id];
+    abas.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-ex") === id ? "true" : "false"); });
+  }
+  abas.forEach(function (b) { b.addEventListener("click", function () { escolher(b.getAttribute("data-ex")); }); });
+  Object.keys(EXEMPLOS).forEach(function (id) { var i1 = new Image(); i1.src = "midia/exemplos/" + id + "-depois.jpg"; var i2 = new Image(); i2.src = "midia/exemplos/" + id + "-antes.jpg"; });
+  escolher("duas");
+  mover();
 })();
 </script>
 </body>
