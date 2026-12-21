@@ -22,7 +22,8 @@ var CONFIG = {
   email: "guilhermeevaldt2004@gmail.com",              // e-mail para receber comprovantes
   arquivo: "download/Instalar-TelhadoCompleto-2.3.1.exe",
   instagramVideo: "https://www.instagram.com/reel/DhJp7wmuHFm/",   // vídeo completo do plugin funcionando
-  pixelMeta: "1351550517092619"                 // ID do Pixel da Meta (só números). Vazio = sem Pixel
+  pixelMeta: "1351550517092619",                // ID do Pixel da Meta (só números). Vazio = sem Pixel
+  linkCartao: "https://pay.kiwify.com.br/6vtOkjg"   // checkout da Kiwify (cartão até 12x, boleto, Pix). Vazio = esconde a opção
 };
 </script>
 <style>
@@ -76,7 +77,12 @@ var CONFIG = {
   .qr .img { background: #fff; display: inline-block; padding: 10px; border: 1px solid var(--linha); border-radius: 10px; }
   .qr .img svg { width: 190px; height: 190px; display: block; }
   .copia { width: 100%; font-family: Consolas, monospace; font-size: 12px; border: 1px solid var(--linha); border-radius: 8px; padding: 8px; resize: none; height: 64px; margin: 12px 0 10px; color: var(--texto); background: #fafafa; }
-  .aviso-config { background: #fff4e5; border: 1px solid #f3c48f; color: #7a4510; padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; }
+  .opcao-cartao { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: #fff; border: 2px solid var(--laranja); border-radius: 12px; padding: 18px 22px; margin-bottom: 22px; }
+  .opcao-cartao[hidden] { display: none; }
+  .opcao-cartao h3 { margin: 0 0 4px; }
+  .opcao-cartao p { margin: 0; color: var(--suave); font-size: 15px; }
+  .ou-pix { font-weight: 600; margin: 0 0 14px; }
+  .aviso-config {background: #fff4e5; border: 1px solid #f3c48f; color: #7a4510; padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; }
   .baixar { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--tinta); color: #fff; border-radius: 14px; padding: 30px 34px; }
   .baixar h2 { color: #fff; }
   .baixar p { color: #c9ced4; margin: 0; }
@@ -139,9 +145,9 @@ var CONFIG = {
       <div class="rotulo">Plugin para Autodesk Revit</div>
       <h1>Desenhe o perímetro. O telhado completo sai em um clique.</h1>
       <p>Telhas com as ondas, terças, tesouras de madeira, rufos, calhas e a tabela de quantitativos, cada parte como um elemento separado no seu modelo.</p>
-      <div class="preco" id="preco-topo">Licença pessoal por <b class="valor-preco">R$ --</b> &middot; pagamento único via Pix</div>
+      <div class="preco" id="preco-topo">Licença pessoal por <b class="valor-preco">R$ --</b> &middot; pagamento único no cartão (até 12x) ou Pix</div>
       <div class="garantia">&#10003; <span><b>Garantia de 7 dias:</b> não gostou, devolvemos o dinheiro</span></div><br>
-      <a class="botao" id="btn-comprar-topo" href="#comprar">Comprar com Pix</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+      <a class="botao" id="btn-comprar-topo" href="#comprar">Comprar agora</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
     </div>
     <div class="video-demo">
       <video autoplay muted loop playsinline preload="metadata" poster="midia/poster.jpg" aria-label="Vídeo: o telhado do Revit sendo transformado em telhas, terças e tesouras pelo plugin">
@@ -191,7 +197,15 @@ var CONFIG = {
 <section id="comprar">
   <div class="caixa">
     <h2>Comprar</h2>
-    <p class="intro">Pagamento único pelo Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal. <b>Garantia de 7 dias:</b> se não gostar, devolvemos o dinheiro.</p>
+    <p class="intro">Pagamento único, no cartão ou no Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal. <b>Garantia de 7 dias:</b> se não gostar, devolvemos o dinheiro.</p>
+    <div class="opcao-cartao" id="opcao-cartao" hidden>
+      <div>
+        <h3>Cartão de crédito em até 12x, boleto ou Pix</h3>
+        <p>Pagamento seguro pela Kiwify. A confirmação chega no seu e-mail e a chave de licença logo em seguida.</p>
+      </div>
+      <a class="botao" id="btn-cartao" href="#" target="_blank" rel="noopener">Pagar com cartão</a>
+    </div>
+    <p class="ou-pix" id="ou-pix" hidden>Ou pague direto pelo Pix:</p>
     <div class="aviso-config" id="aviso-config" hidden>Página em configuração: preencha o bloco CONFIG no início do arquivo index.html (preço, chave Pix, nome, cidade, WhatsApp e e-mail).</div>
     <div class="compra">
       <div class="cartao qr">
@@ -354,6 +368,13 @@ var CONFIG = {
   document.getElementById("link-email").addEventListener("click", function () { evento("Purchase", valor); });
   zap.addEventListener("click", function () { evento("Contact"); });
   duvida.addEventListener("click", function () { evento("Contact"); });
+  if (/^https:\/\//.test(c.linkCartao || "")) {
+    var bc = document.getElementById("btn-cartao");
+    bc.href = c.linkCartao;
+    document.getElementById("opcao-cartao").hidden = false;
+    document.getElementById("ou-pix").hidden = false;
+    bc.addEventListener("click", function () { evento("InitiateCheckout", { value: c.preco, currency: "BRL", content_name: "cartao" }); });
+  }
 })();
 </script>
 </body>
