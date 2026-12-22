@@ -6,7 +6,7 @@
 <title>Telhado Completo para Revit</title>
 <meta name="description" content="Plugin para Revit: desenhe o perímetro e gere telhas, terças, tesouras, rufos, calhas e quantitativos em um clique.">
 <meta property="og:title" content="Telhado Completo para Revit">
-<meta property="og:description" content="Telhado com madeiramento em poucos cliques no Revit. R$ 49,90, pagamento único via Pix.">
+<meta property="og:description" content="Telhado com madeiramento em poucos cliques no Revit. R$ 49,90, pagamento único no Pix ou cartão.">
 <meta property="og:image" content="https://guilhermeevaldt2004-prog.github.io/telhado-completo/midia/poster.jpg">
 <meta property="og:type" content="website">
 <script>
@@ -83,7 +83,10 @@ var CONFIG = {
   .opcao-cartao[hidden] { display: none; }
   .opcao-cartao h3 { margin: 0 0 4px; }
   .opcao-cartao p { margin: 0; color: var(--suave); font-size: 15px; }
-  .ou-pix { font-weight: 600; margin: 0 0 14px; }
+  .pix-manual { background: transparent; border: 0; padding: 0; margin: 0; }
+  .pix-manual > summary { font-weight: 600; color: var(--suave); font-size: 15px; padding: 4px 0 14px; }
+  .pix-manual[open] > summary { color: var(--tinta); }
+  .pix-manual p { margin: 1em 0; }
   .aviso-config {background: #fff4e5; border: 1px solid #f3c48f; color: #7a4510; padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; }
   .baixar { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--tinta); color: #fff; border-radius: 14px; padding: 30px 34px; }
   .baixar h2 { color: #fff; }
@@ -239,12 +242,13 @@ var CONFIG = {
     <p class="intro"><b>Promoção de lançamento:</b> de <s>R$ 250,00</s> por <b>R$ 49,90</b>. Pagamento único, no cartão ou no Pix. Depois de conferido o pagamento, você recebe a sua chave de licença pessoal. <b>Garantia de 7 dias:</b> se não gostar, devolvemos o dinheiro.</p>
     <div class="opcao-cartao" id="opcao-cartao" hidden>
       <div>
-        <h3>Cartão de crédito em até 12x, boleto ou Pix</h3>
-        <p>Pagamento seguro pela Kiwify. A confirmação chega no seu e-mail e a chave de licença logo em seguida.</p>
+        <h3>Pix, cartão em até 12x ou boleto</h3>
+        <p>Pagamento seguro pela Kiwify, sem precisar mandar comprovante. O Pix e o cartão são aprovados na hora: a confirmação chega no seu e-mail e a chave de licença logo em seguida.</p>
       </div>
-      <a class="botao" id="btn-cartao" href="#" target="_blank" rel="noopener">Pagar com cartão</a>
+      <a class="botao" id="btn-cartao" href="#" target="_blank" rel="noopener">Comprar agora</a>
     </div>
-    <p class="ou-pix" id="ou-pix" hidden>Ou pague direto pelo Pix:</p>
+    <details class="pix-manual" id="pix-manual">
+    <summary id="ou-pix">Prefere fazer o Pix direto para mim (com envio do comprovante)?</summary>
     <div class="aviso-config" id="aviso-config" hidden>Página em configuração: preencha o bloco CONFIG no início do arquivo index.html (preço, chave Pix, nome, cidade, WhatsApp e e-mail).</div>
     <div class="compra">
       <div class="cartao qr">
@@ -270,6 +274,7 @@ var CONFIG = {
         <p style="margin-top:12px;font-size:14px;color:var(--suave)">Você tem 7 dias para desistir e pedir o dinheiro de volta.</p>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -401,7 +406,11 @@ var CONFIG = {
     window.fbq("track", "PageView");
   }
   var valor = { value: c.preco, currency: "BRL" };
-  document.getElementById("btn-comprar-topo").addEventListener("click", function () { evento("ViewContent", valor); });
+  var topo = document.getElementById("btn-comprar-topo");
+  topo.addEventListener("click", function () {
+    if (/^https:\/\//.test(c.linkCartao || "")) evento("InitiateCheckout", { value: c.preco, currency: "BRL", content_name: "topo" });
+    else evento("ViewContent", valor);
+  });
   document.getElementById("btn-copiar").addEventListener("click", function () { evento("InitiateCheckout", valor); });
   w.addEventListener("click", function () { evento("Purchase", valor); });
   document.getElementById("link-email").addEventListener("click", function () { evento("Purchase", valor); });
@@ -411,8 +420,13 @@ var CONFIG = {
     var bc = document.getElementById("btn-cartao");
     bc.href = c.linkCartao;
     document.getElementById("opcao-cartao").hidden = false;
-    document.getElementById("ou-pix").hidden = false;
+    // compra principal pela Kiwify (pagamento automatico); o Pix manual fica recolhido
+    topo.href = c.linkCartao;
+    topo.target = "_blank";
+    topo.rel = "noopener";
     bc.addEventListener("click", function () { evento("InitiateCheckout", { value: c.preco, currency: "BRL", content_name: "cartao" }); });
+  } else {
+    document.getElementById("pix-manual").open = true;   // sem Kiwify: o Pix manual e a compra principal
   }
   // ---------- antes e depois (imagens reais do Revit) ----------
   var EXEMPLOS = {
