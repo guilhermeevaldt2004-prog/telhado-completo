@@ -140,7 +140,11 @@ var CONFIG = {
     .qr .img { display: none !important; }
     .so-pc { display: none; }
     .so-celular { display: block; }
+    .botao.so-celular { text-align: center; white-space: normal; }
+    .heroi .botao.claro { display: block; text-align: center; }
   }
+  .nota-teste { color: #c9ced4; font-size: 14px; margin: 8px 0 4px; }
+  .baixar .nota-teste { color: #c9ced4; }
   @media (max-width: 860px) {
     .antes-depois { grid-template-columns: 1fr; }
     .botao.zap { margin: 10px 0 0; }
@@ -172,7 +176,9 @@ var CONFIG = {
       <p>Telhas com as ondas, terças, tesouras de madeira, rufos, calhas e a tabela de quantitativos, cada parte como um elemento separado no seu modelo.</p>
       <div class="preco" id="preco-topo"><span class="promo">Promoção de lançamento</span><br>Acesso vitalício: de <s>R$ 250,00</s> por <b class="valor-preco">R$ --</b><br>pagamento único no cartão ou Pix</div>
       <div class="garantia">&#10003; <span><b>Garantia de 7 dias:</b> não gostou, devolvemos o dinheiro</span></div><br>
-      <a class="botao" id="btn-comprar-topo" href="#comprar">Comprar agora</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
+      <a class="botao so-pc" id="btn-teste-pc" href="#baixar">Testar grátis por 1 dia</a><a class="botao so-celular btn-teste-cel" href="#" target="_blank" rel="noopener">Receber o teste grátis no WhatsApp</a>
+      <div class="nota-teste so-celular">O Revit roda no computador: a gente te manda o link para baixar e testar lá, com tudo liberado por 1 dia.</div>
+      <a class="botao claro" id="btn-comprar-topo" href="#comprar">Comprar agora</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener" style="display:none">Tirar dúvida no WhatsApp</a>
     </div>
     <div class="video-demo">
       <video autoplay muted loop playsinline preload="metadata" poster="midia/poster.jpg" aria-label="Vídeo: o telhado do Revit sendo transformado em telhas, terças e tesouras pelo plugin">
@@ -282,11 +288,13 @@ var CONFIG = {
   <div class="caixa">
     <div class="baixar">
       <div>
-        <h2>Já comprou? Baixe o plugin</h2>
-        <p>Baixe o instalador, feche o Revit e dê dois cliques nele. Depois abra o Revit e um projeto, vá na aba <b>Telhado</b> e clique em <b>Telhado Completo</b>: na primeira vez ele pede a sua chave de licença (a chave é pedida dentro do Revit, não no instalador).</p>
+        <h2>Teste grátis por 1 dia</h2>
+        <p>Baixe o instalador, feche o Revit e dê dois cliques nele. Depois abra o Revit e um projeto, vá na aba <b>Telhado</b> e clique em <b>Telhado Completo</b>. Na primeira vez, clique em <b>Testar grátis por 1 dia</b>: tudo liberado por 24 horas, sem cadastro e sem cartão. Os telhados que você gerar continuam no projeto.</p>
+        <p><b>Já comprou?</b> Use o mesmo instalador e cole a sua chave de licença na mesma janela (a chave é pedida dentro do Revit, não no instalador).</p>
+        <div class="so-celular" style="margin-top:14px"><p class="nota-teste">Está no celular? Receba o link no WhatsApp para baixar no computador.</p><a class="botao verde btn-teste-cel" href="#" target="_blank" rel="noopener">Receber o link no WhatsApp</a></div>
         <p style="font-size:14px;opacity:.8">Se aparecer "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Para desinstalar: Configurações do Windows &gt; Aplicativos instalados &gt; Telhado Completo. <a href="download/Manual-TelhadoCompleto.pdf" target="_blank">Manual de instalação e uso (PDF)</a>.</p>
       </div>
-      <a class="botao" id="btn-baixar" href="download/Instalar-TelhadoCompleto-2.3.2.exe" download>Baixar o Telhado Completo</a>
+      <a class="botao" id="btn-baixar" href="download/Instalar-TelhadoCompleto-2.3.2.exe" download>Baixar teste grátis</a>
     </div>
   </div>
 </section>
@@ -295,6 +303,7 @@ var CONFIG = {
   <div class="caixa">
     <h2>Dúvidas</h2>
     <p class="intro">Se a sua dúvida não estiver aqui, mande uma mensagem no WhatsApp ou no e-mail da seção Comprar.</p>
+    <details><summary>Posso testar antes de comprar?</summary><p>Sim. Baixe o plugin e, na primeira vez que abrir o Telhado Completo, clique em <b>Testar grátis por 1 dia</b>. Fica tudo liberado por 24 horas, sem cadastro e sem cartão. Gostou? Compre a licença e cole a chave na mesma janela. Os telhados gerados no teste continuam no projeto.</p></details>
     <details><summary>Funciona no Revit 2024 ou anterior?</summary><p>Não. O plugin funciona no Revit 2025, 2026 e 2027.</p></details>
     <details><summary>Funciona no Mac?</summary><p>Não. O Revit só roda no Windows, e o plugin também.</p></details>
     <details><summary>Preciso saber programar ou instalar outra coisa?</summary><p>Não. É só rodar o instalador e usar os botões da aba "Telhado".</p></details>
@@ -391,6 +400,14 @@ var CONFIG = {
   } else {
     duvida.style.display = "none";
   }
+
+  // ---------- Teste grátis: no celular manda o link pelo WhatsApp (o Revit só roda no computador) ----------
+  var msgTeste = "Olá! Quero testar o Telhado Completo grátis por 1 dia. Me manda o link para eu baixar no computador.\nUso o Revit versão: ";
+  document.querySelectorAll(".btn-teste-cel").forEach(function (b) {
+    if (c.whatsapp) b.href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msgTeste);
+    else b.href = "#baixar";
+    b.addEventListener("click", function () { evento("Lead", { content_name: "teste-gratis-whatsapp" }); });
+  });
   var insta = document.getElementById("link-insta");
   if (c.instagramVideo) insta.href = c.instagramVideo; else insta.style.display = "none";
 
@@ -412,6 +429,7 @@ var CONFIG = {
     else evento("ViewContent", valor);
   });
   document.getElementById("btn-copiar").addEventListener("click", function () { evento("InitiateCheckout", valor); });
+  document.getElementById("btn-baixar").addEventListener("click", function () { evento("StartTrial", { value: 0, currency: "BRL" }); });
   // Enviar comprovante NAO e compra confirmada: vira Lead. O Purchase real vem da Kiwify (Pixel configurado no produto).
   w.addEventListener("click", function () { evento("Lead", { value: c.preco, currency: "BRL", content_name: "pix-manual-whatsapp" }); });
   document.getElementById("link-email").addEventListener("click", function () { evento("Lead", { value: c.preco, currency: "BRL", content_name: "pix-manual-email" }); });
