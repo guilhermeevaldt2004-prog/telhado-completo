@@ -412,8 +412,9 @@ var CONFIG = {
     else evento("ViewContent", valor);
   });
   document.getElementById("btn-copiar").addEventListener("click", function () { evento("InitiateCheckout", valor); });
-  w.addEventListener("click", function () { evento("Purchase", valor); });
-  document.getElementById("link-email").addEventListener("click", function () { evento("Purchase", valor); });
+  // Enviar comprovante NAO e compra confirmada: vira Lead. O Purchase real vem da Kiwify (Pixel configurado no produto).
+  w.addEventListener("click", function () { evento("Lead", { value: c.preco, currency: "BRL", content_name: "pix-manual-whatsapp" }); });
+  document.getElementById("link-email").addEventListener("click", function () { evento("Lead", { value: c.preco, currency: "BRL", content_name: "pix-manual-email" }); });
   zap.addEventListener("click", function () { evento("Contact"); });
   duvida.addEventListener("click", function () { evento("Contact"); });
   if (/^https:\/\//.test(c.linkCartao || "")) {
