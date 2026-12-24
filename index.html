@@ -49,7 +49,7 @@ var CONFIG = {
   .heroi h1 { font-size: 44px; line-height: 1.12; margin: 10px 0 16px; color: #fff; }
   .heroi p { color: #c9ced4; font-size: 18px; margin: 0 0 26px; max-width: 34em; }
   .preco { font-size: 15px; color: #c9ced4; margin-bottom: 18px; }
-  .preco b { font-size: 30px; color: #fff; margin-left: 6px; }
+  .preco b { white-space: nowrap; font-size: 30px; color: #fff; margin-left: 6px; }
   .promo { display: inline-block; background: #c0392b; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; margin-bottom: 8px; }
   .preco s { color: #a4abb3; font-size: 19px; margin: 0 4px; text-decoration-color: #e0533f; text-decoration-thickness: 2px; }
   .botao { display: inline-block; background: var(--laranja); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 8px; border: 0; font-size: 16px; cursor: pointer; font-family: inherit; }
@@ -143,6 +143,13 @@ var CONFIG = {
     .botao.so-celular { text-align: center; white-space: normal; }
     .heroi .botao.claro { display: block; text-align: center; }
   }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+  .acoes .botao { margin: 0 !important; }
+  .nota-teste a { color: #f0a46b; }
+  .grade.quatro { grid-template-columns: repeat(4, 1fr); }
+  .passos { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 0; padding: 12px 0 0 20px; border-top: 1px solid var(--linha); font-size: 15px; }
+  .equipe { margin: 0 0 18px; font-size: 15px; }
+  .barra-compra { display: none; }
   .nota-teste { color: #c9ced4; font-size: 14px; margin: 8px 0 4px; }
   .baixar .nota-teste { color: #c9ced4; }
   @media (max-width: 860px) {
@@ -154,8 +161,29 @@ var CONFIG = {
     .lista-req { grid-template-columns: 1fr 1fr; }
     .heroi h1 { font-size: 34px; }
     header nav { display: none; }
-    .baixar { flex-direction: column; align-items: flex-start; }
+    .baixar { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+    .baixar > div { min-width: 0; max-width: 100%; }
+    .baixar .botao { white-space: normal; }
     .botao.claro { margin: 10px 0 0; }
+    .grade.quatro { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grade.quatro .cartao { padding: 16px; }
+    .heroi { padding: 14px 0 40px; }
+    .heroi .caixa { gap: 20px; }
+    .heroi .video-demo { order: -1; }
+    .heroi h1 { font-size: 29px; margin: 6px 0 10px; }
+    .heroi p { font-size: 16px; margin-bottom: 14px; }
+    .garantia { margin-bottom: 14px; }
+    .acoes { flex-direction: column; }
+    .acoes .botao { text-align: center; white-space: normal; }
+    .acoes #btn-comprar-topo { background: var(--laranja); border-color: var(--laranja); }
+    .passos { flex-direction: column; }
+    .opcao-cartao .botao { width: 100%; text-align: center; }
+    .barra-compra { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 49; background: #fff; border-top: 1px solid var(--linha); box-shadow: 0 -4px 16px rgba(0,0,0,.12); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+    .barra-compra.on { transform: none; visibility: visible; }
+    .barra-compra b { display: block; color: var(--tinta); font-size: 20px; line-height: 1.2; }
+    .barra-compra span { font-size: 12.5px; color: var(--suave); }
+    .barra-compra.on + .zap-flutuante { bottom: 86px; }
+    footer { padding-bottom: 110px; }
   }
 </style>
 </head>
@@ -171,14 +199,20 @@ var CONFIG = {
 <div class="heroi">
   <div class="caixa">
     <div>
-      <div class="rotulo">Plugin para Autodesk Revit</div>
+      <div class="rotulo">Para Revit 2025, 2026 e 2027</div>
       <h1>Desenhe o perímetro. O telhado completo sai em um clique.</h1>
       <p>Telhas com as ondas, terças, tesouras de madeira, rufos, calhas e a tabela de quantitativos, cada parte como um elemento separado no seu modelo.</p>
       <div class="preco" id="preco-topo"><span class="promo">Promoção de lançamento</span><br>Acesso vitalício: de <s>R$ 250,00</s> por <b class="valor-preco">R$ --</b><br>pagamento único no cartão ou Pix</div>
       <div class="garantia">&#10003; <span><b>Garantia de 7 dias:</b> não gostou, devolvemos o dinheiro</span></div><br>
-      <a class="botao so-pc" id="btn-teste-pc" href="#baixar">Testar grátis por 1 dia</a><a class="botao so-celular btn-teste-cel" href="#" target="_blank" rel="noopener">Receber o teste grátis no WhatsApp</a>
-      <div class="nota-teste so-celular">O Revit roda no computador: a gente te manda o link para baixar e testar lá, com tudo liberado por 1 dia.</div>
-      <a class="botao claro" id="btn-comprar-topo" href="#comprar">Comprar agora</a><a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener" style="display:none">Tirar dúvida no WhatsApp</a>
+      <div class="acoes">
+        <a class="botao so-pc" id="btn-teste-pc" href="#baixar">Testar grátis por 1 dia</a>
+        <a class="botao claro" id="btn-comprar-topo" href="#comprar">Comprar agora</a>
+        <button class="botao claro so-celular btn-link-pc" type="button">Testar grátis no computador</button>
+        <a class="botao zap" id="btn-duvida" href="#" target="_blank" rel="noopener" style="display:none">Tirar dúvida no WhatsApp</a>
+      </div>
+      <div class="nota-teste so-celular">O Revit roda no computador. Envie o link para o seu e-mail ou WhatsApp e abra lá, ou <a class="btn-teste-cel" href="#" target="_blank" rel="noopener">peça o link pelo WhatsApp</a>.</div>
+      <div class="ok-link nota-teste" role="status" hidden></div>
+
     </div>
     <div class="video-demo">
       <video autoplay muted loop playsinline preload="metadata" poster="midia/poster.jpg" aria-label="Vídeo: o telhado do Revit sendo transformado em telhas, terças e tesouras pelo plugin">
@@ -207,6 +241,19 @@ var CONFIG = {
       <input type="range" min="0" max="100" value="50" id="deslizar" aria-label="Arraste para comparar antes e depois">
     </div>
     <p class="legenda-ex" id="legenda-ex"></p>
+  </div>
+</section>
+
+<section id="sem-risco" style="padding-top:0">
+  <div class="caixa">
+    <h2>Compre sem risco</h2>
+    <p class="intro">Veja funcionando no seu projeto antes de decidir.</p>
+    <div class="grade quatro">
+      <div class="cartao"><h3>Teste antes de pagar</h3><p>1 dia com tudo liberado, sem cadastro e sem cartão. Os telhados do teste ficam no projeto.</p></div>
+      <div class="cartao"><h3>7 dias de garantia</h3><p>Comprou e não gostou? Devolvemos o seu dinheiro.</p></div>
+      <div class="cartao"><h3>Paga uma vez só</h3><p>Sem mensalidade. A licença é sua e funciona até sem internet.</p></div>
+      <div class="cartao"><h3>Fale com quem fez</h3><p>Dúvida para instalar ou usar? Quem responde no WhatsApp é o próprio criador do plugin.</p></div>
+    </div>
   </div>
 </section>
 
@@ -251,8 +298,10 @@ var CONFIG = {
         <h3>Pix, cartão em até 12x ou boleto</h3>
         <p>Pagamento seguro pela Kiwify, sem precisar mandar comprovante. O Pix e o cartão são aprovados na hora: a confirmação chega no seu e-mail e a chave de licença logo em seguida.</p>
       </div>
-      <a class="botao" id="btn-cartao" href="#" target="_blank" rel="noopener">Comprar agora</a>
+      <a class="botao" id="btn-cartao" href="#" target="_blank" rel="noopener">Comprar por <span class="valor-preco">R$ --</span></a>
+      <ol class="passos"><li><b>Pague</b> no Pix, cartão ou boleto</li><li><b>Receba a chave</b> no seu e-mail</li><li><b>Cole a chave</b> no Revit e use</li></ol>
     </div>
+    <p class="equipe" id="linha-equipe" hidden>Vai usar no escritório com mais pessoas? <a id="btn-equipe" href="#" target="_blank" rel="noopener">Peça um preço para a equipe</a>.</p>
     <details class="pix-manual" id="pix-manual">
     <summary id="ou-pix">Prefere fazer o Pix direto para mim (com envio do comprovante)?</summary>
     <div class="aviso-config" id="aviso-config" hidden>Página em configuração: preencha o bloco CONFIG no início do arquivo index.html (preço, chave Pix, nome, cidade, WhatsApp e e-mail).</div>
@@ -291,7 +340,7 @@ var CONFIG = {
         <h2>Teste grátis por 1 dia</h2>
         <p>Baixe o instalador, feche o Revit e dê dois cliques nele. Depois abra o Revit e um projeto, vá na aba <b>Telhado</b> e clique em <b>Telhado Completo</b>. Na primeira vez, clique em <b>Testar grátis por 1 dia</b>: tudo liberado por 24 horas, sem cadastro e sem cartão. Os telhados que você gerar continuam no projeto.</p>
         <p><b>Já comprou?</b> Use o mesmo instalador e cole a sua chave de licença na mesma janela (a chave é pedida dentro do Revit, não no instalador).</p>
-        <div class="so-celular" style="margin-top:14px"><p class="nota-teste">Está no celular? Receba o link no WhatsApp para baixar no computador.</p><a class="botao verde btn-teste-cel" href="#" target="_blank" rel="noopener">Receber o link no WhatsApp</a></div>
+        <div class="so-celular" style="margin-top:14px"><p class="nota-teste">Está no celular? Mande o link para você mesmo e abra no computador.</p><button class="botao verde btn-link-pc" type="button">Mandar link para meu computador</button><div class="ok-link nota-teste" role="status" hidden></div></div>
         <p style="font-size:14px;opacity:.8">Se aparecer "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Para desinstalar: Configurações do Windows &gt; Aplicativos instalados &gt; Telhado Completo. <a href="download/Manual-TelhadoCompleto.pdf" target="_blank">Manual de instalação e uso (PDF)</a>.</p>
       </div>
       <a class="botao" id="btn-baixar" href="download/Instalar-TelhadoCompleto-2.4.0.exe" download>Baixar teste grátis</a>
@@ -309,7 +358,7 @@ var CONFIG = {
     <details><summary>Preciso saber programar ou instalar outra coisa?</summary><p>Não. É só rodar o instalador e usar os botões da aba "Telhado".</p></details>
     <details><summary>Posso usar em mais de um computador?</summary><p>Sim, nos seus computadores. A chave é pessoal e traz o seu nome: não compartilhe.</p></details>
     <details><summary>Os elementos ficam no projeto se eu desinstalar?</summary><p>Sim. Telhas, terças, tesouras, rufos, calhas e a tabela continuam no projeto normalmente.</p></details>
-    <details><summary>Quanto tempo leva para receber a chave?</summary><p>Assim que o pagamento é conferido. Envie o comprovante com o seu nome completo e e-mail para agilizar.</p></details>
+    <details><summary>Quanto tempo leva para receber a chave?</summary><p>A chave é enviada para o seu e-mail depois que o pagamento é confirmado. Ela é gerada com o seu nome, por isso o envio é feito por uma pessoa. Está com pressa? Chame no WhatsApp. Enquanto espera, você já pode instalar e usar o teste grátis.</p></details>
     <details><summary>E se eu desistir?</summary><p>Você tem 7 dias a partir da compra para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor.</p></details>
   </div>
 </section>
@@ -317,6 +366,8 @@ var CONFIG = {
 <footer>
   <div class="caixa">Telhado Completo para Revit &middot; Revit e Autodesk são marcas da Autodesk, Inc.; este plugin não é afiliado à Autodesk.</div>
 </footer>
+
+<div class="barra-compra" id="barra-compra"><div><b class="valor-preco">R$ --</b><span>pagamento único, 7 dias de garantia</span></div><a class="botao" id="btn-barra" href="#comprar">Comprar</a></div>
 
 <a class="zap-flutuante" id="zap-flutuante" href="#" target="_blank" rel="noopener" hidden aria-label="Tirar dúvida no WhatsApp">
   <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.3 16 26.3zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
@@ -353,6 +404,14 @@ var CONFIG = {
   window.brCode = brCode;     // para conferir no console
 
   var c = CONFIG;
+  // Leva a origem da visita (utm_...) ate a Kiwify, para saber qual anuncio vendeu
+  (function () {
+    if (!/^https:\/\//.test(c.linkCartao || "")) return;
+    var q = new URLSearchParams(location.search), u = new URL(c.linkCartao);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { if (q.get(k)) u.searchParams.set(k, q.get(k)); });
+    if (!q.get("utm_source") && q.get("fbclid")) u.searchParams.set("utm_source", "meta");
+    c.linkCartao = u.toString();
+  })();
   var precoTxt = c.preco > 0 ? "R$ " + c.preco.toFixed(2).replace(".", ",") : "R$ --";
   document.querySelectorAll(".valor-preco").forEach(function (e) { e.textContent = precoTxt; });
   document.getElementById("btn-baixar").href = c.arquivo;
@@ -408,6 +467,37 @@ var CONFIG = {
     else b.href = "#baixar";
     b.addEventListener("click", function () { evento("Lead", { content_name: "teste-gratis-whatsapp" }); });
   });
+  // ---------- celular: a propria pessoa manda o link para o computador dela ----------
+  document.querySelectorAll(".btn-link-pc").forEach(function (b) {
+    b.addEventListener("click", function () {
+      evento("Lead", { content_name: "teste-link-proprio" });
+      var link = location.origin + location.pathname + "?utm_source=celular#baixar";
+      var texto = "Testar o Telhado Completo para Revit (abrir no computador):";
+      var aviso = b.closest(".caixa").querySelector(".ok-link");
+      function reserva() {
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
+        aviso.textContent = "Se o e-mail não abrir, digite no computador: " + link.replace("https://", "").split("?")[0];
+        aviso.hidden = false;
+        location.href = "mailto:?subject=" + encodeURIComponent("Telhado Completo para Revit") + "&body=" + encodeURIComponent(texto + "\n" + link);
+      }
+      if (navigator.share) navigator.share({ title: "Telhado Completo para Revit", text: texto, url: link }).catch(function (e) { if (e.name !== "AbortError") reserva(); });
+      else reserva();
+    });
+  });
+  if (c.whatsapp) {
+    var eq = document.getElementById("btn-equipe");
+    eq.href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Olá! Quero o Telhado Completo para o escritório. Quantidade de pessoas: ");
+    eq.addEventListener("click", function () { evento("Contact", { content_name: "equipe" }); });
+    document.getElementById("linha-equipe").hidden = false;
+  }
+  // barra de compra do celular: aparece depois do topo e some na secao Comprar
+  var barra = document.getElementById("barra-compra");
+  function verBarra() {
+    var r = document.getElementById("comprar").getBoundingClientRect();
+    var a = document.getElementById("btn-comprar-topo").getBoundingClientRect();   // ja ha um botao de compra na tela?
+    barra.classList.toggle("on", !(a.bottom > 0 && a.bottom < innerHeight) && !(r.top < innerHeight * .7 && r.bottom > 80));
+  }
+  addEventListener("scroll", verBarra, { passive: true }); addEventListener("load", verBarra); verBarra();
   var insta = document.getElementById("link-insta");
   if (c.instagramVideo) insta.href = c.instagramVideo; else insta.style.display = "none";
 
@@ -443,6 +533,9 @@ var CONFIG = {
     topo.href = c.linkCartao;
     topo.target = "_blank";
     topo.rel = "noopener";
+    var bb = document.getElementById("btn-barra");
+    bb.href = c.linkCartao; bb.target = "_blank"; bb.rel = "noopener";
+    bb.addEventListener("click", function () { evento("InitiateCheckout", { value: c.preco, currency: "BRL", content_name: "barra-celular" }); });
     bc.addEventListener("click", function () { evento("InitiateCheckout", { value: c.preco, currency: "BRL", content_name: "cartao" }); });
   } else {
     document.getElementById("pix-manual").open = true;   // sem Kiwify: o Pix manual e a compra principal
