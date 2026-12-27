@@ -20,7 +20,7 @@ var CONFIG = {
   cidade: "CRICIUMA",             // sua cidade (até 15 letras)
   whatsapp: "5551999418166",           // só números com DDI e DDD, ex.: 5551999999999
   email: "guilhermeevaldt2004@gmail.com",              // e-mail para receber comprovantes
-  arquivo: "download/Instalar-TelhadoCompleto-2.4.0.exe",
+  arquivo: "download/Instalar-TelhadoCompleto-2.4.1.exe",
   instagramVideo: "https://www.instagram.com/reel/DhJp7wmuHFm/",   // vídeo completo do plugin funcionando
   pixelMeta: "1351550517092619",                // ID do Pixel da Meta (só números). Vazio = sem Pixel
   linkCartao: "https://pay.kiwify.com.br/6vtOkjg"   // checkout da Kiwify (cartão até 12x, boleto, Pix). Vazio = esconde a opção
@@ -146,13 +146,13 @@ var CONFIG = {
   }
   .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
   .acoes .botao { margin: 0 !important; }
-  .nota-teste a { color: #f0a46b; }
+  .nota-baixar a { color: #f0a46b; }
   .grade.quatro { grid-template-columns: repeat(4, 1fr); }
   .passos { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 34px; margin: 0; padding: 12px 0 0 20px; border-top: 1px solid var(--linha); font-size: 15px; }
   .equipe { margin: 0 0 18px; font-size: 15px; }
   .barra-compra { display: none; }
-  .nota-teste { color: #c9ced4; font-size: 14px; margin: 8px 0 4px; }
-  .baixar .nota-teste { color: #c9ced4; }
+  .nota-baixar { color: #c9ced4; font-size: 14px; margin: 8px 0 4px; }
+  .baixar .nota-baixar { color: #c9ced4; }
   @media (max-width: 860px) {
     .antes-depois { grid-template-columns: 1fr; }
     .botao.zap { margin: 10px 0 0; }
@@ -246,9 +246,8 @@ var CONFIG = {
 <section id="sem-risco" style="padding-top:0">
   <div class="caixa">
     <h2>Compre sem risco</h2>
-    <p class="intro">Veja funcionando no seu projeto antes de decidir.</p>
-    <div class="grade quatro">
-      <div class="cartao"><h3>Teste antes de pagar</h3><p>1 dia com tudo liberado, sem cadastro e sem cartão. Os telhados do teste ficam no projeto.</p></div>
+    <p class="intro">Você tem garantia, paga uma vez só e fala direto com quem fez.</p>
+    <div class="grade">
       <div class="cartao"><h3>7 dias de garantia</h3><p>Comprou e não gostou? Devolvemos o seu dinheiro.</p></div>
       <div class="cartao"><h3>Paga uma vez só</h3><p>Sem mensalidade. A licença é sua e funciona até sem internet.</p></div>
       <div class="cartao"><h3>Fale com quem fez</h3><p>Dúvida para instalar ou usar? Quem responde no WhatsApp é o próprio criador do plugin.</p></div>
@@ -337,13 +336,12 @@ var CONFIG = {
   <div class="caixa">
     <div class="baixar">
       <div>
-        <h2>Teste grátis por 1 dia</h2>
-        <p>Baixe o instalador, feche o Revit e dê dois cliques nele. Depois abra o Revit e um projeto, vá na aba <b>Telhado</b> e clique em <b>Telhado Completo</b>. Na primeira vez, clique em <b>Testar grátis por 1 dia</b>: tudo liberado por 24 horas, sem cadastro e sem cartão. Os telhados que você gerar continuam no projeto.</p>
-        <p><b>Já comprou?</b> Use o mesmo instalador e cole a sua chave de licença na mesma janela (a chave é pedida dentro do Revit, não no instalador).</p>
-        <div class="so-celular" style="margin-top:14px"><p class="nota-teste">Está no celular? Mande o link para você mesmo e abra no computador.</p><button class="botao verde btn-link-pc" type="button">Mandar link para meu computador</button><p class="nota-teste">Se preferir, <a class="btn-teste-cel" href="#" target="_blank" rel="noopener">peça o link pelo WhatsApp</a>.</p><div class="ok-link nota-teste" role="status" hidden></div></div>
+        <h2>Já comprou? Baixe o plugin</h2>
+        <p>Baixe o instalador, feche o Revit e dê dois cliques nele. Depois abra o Revit e um projeto, vá na aba <b>Telhado</b> e clique em <b>Telhado Completo</b>: na primeira vez ele pede a sua chave de licença (a chave é pedida dentro do Revit, não no instalador).</p>
+        <div class="so-celular" style="margin-top:14px"><p class="nota-baixar">Está no celular? Mande o link para você mesmo e abra no computador.</p><button class="botao verde btn-link-pc" type="button">Mandar link para meu computador</button><div class="ok-link nota-baixar" role="status" hidden></div></div>
         <p style="font-size:14px;opacity:.8">Se aparecer "O Windows protegeu o computador", clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Para desinstalar: Configurações do Windows &gt; Aplicativos instalados &gt; Telhado Completo. <a href="download/Manual-TelhadoCompleto.pdf" target="_blank">Manual de instalação e uso (PDF)</a>.</p>
       </div>
-      <a class="botao" id="btn-baixar" href="download/Instalar-TelhadoCompleto-2.4.0.exe" download>Baixar teste grátis</a>
+      <a class="botao" id="btn-baixar" href="download/Instalar-TelhadoCompleto-2.4.1.exe" download>Baixar o Telhado Completo</a>
     </div>
   </div>
 </section>
@@ -352,13 +350,12 @@ var CONFIG = {
   <div class="caixa">
     <h2>Dúvidas</h2>
     <p class="intro">Se a sua dúvida não estiver aqui, mande uma mensagem no WhatsApp ou no e-mail da seção Comprar.</p>
-    <details><summary>Posso testar antes de comprar?</summary><p>Sim. Baixe o plugin e, na primeira vez que abrir o Telhado Completo, clique em <b>Testar grátis por 1 dia</b>. Fica tudo liberado por 24 horas, sem cadastro e sem cartão. Gostou? Compre a licença e cole a chave na mesma janela. Os telhados gerados no teste continuam no projeto.</p></details>
     <details><summary>Funciona no Revit 2024 ou anterior?</summary><p>Não. O plugin funciona no Revit 2025, 2026 e 2027.</p></details>
     <details><summary>Funciona no Mac?</summary><p>Não. O Revit só roda no Windows, e o plugin também.</p></details>
     <details><summary>Preciso saber programar ou instalar outra coisa?</summary><p>Não. É só rodar o instalador e usar os botões da aba "Telhado".</p></details>
     <details><summary>Posso usar em mais de um computador?</summary><p>Sim, nos seus computadores. A chave é pessoal e traz o seu nome: não compartilhe.</p></details>
     <details><summary>Os elementos ficam no projeto se eu desinstalar?</summary><p>Sim. Telhas, terças, tesouras, rufos, calhas e a tabela continuam no projeto normalmente.</p></details>
-    <details><summary>Quanto tempo leva para receber a chave?</summary><p>A chave é enviada para o seu e-mail depois que o pagamento é confirmado. Ela é gerada com o seu nome, por isso o envio é feito por uma pessoa. Está com pressa? Chame no WhatsApp. Enquanto espera, você já pode instalar e usar o teste grátis.</p></details>
+    <details><summary>Quanto tempo leva para receber a chave?</summary><p>A chave é enviada para o seu e-mail depois que o pagamento é confirmado. Ela é gerada com o seu nome, por isso o envio é feito por uma pessoa. Está com pressa? Chame no WhatsApp. Enquanto espera, você já pode instalar o plugin.</p></details>
     <details><summary>E se eu desistir?</summary><p>Você tem 7 dias a partir da compra para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor.</p></details>
   </div>
 </section>
@@ -460,19 +457,12 @@ var CONFIG = {
     duvida.style.display = "none";
   }
 
-  // ---------- Teste grátis: no celular manda o link pelo WhatsApp (o Revit só roda no computador) ----------
-  var msgTeste = "Olá! Quero testar o Telhado Completo grátis por 1 dia. Me manda o link para eu baixar no computador.\nUso o Revit versão: ";
-  document.querySelectorAll(".btn-teste-cel").forEach(function (b) {
-    if (c.whatsapp) b.href = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msgTeste);
-    else b.href = "#baixar";
-    b.addEventListener("click", function () { evento("Lead", { content_name: "teste-gratis-whatsapp" }); });
-  });
   // ---------- celular: a propria pessoa manda o link para o computador dela ----------
   document.querySelectorAll(".btn-link-pc").forEach(function (b) {
     b.addEventListener("click", function () {
-      evento("Lead", { content_name: "teste-link-proprio" });
+      evento("Lead", { content_name: "link-para-o-computador" });
       var link = location.origin + location.pathname + "?utm_source=celular#baixar";
-      var texto = "Testar o Telhado Completo para Revit (abrir no computador):";
+      var texto = "Telhado Completo para Revit (abrir no computador):";
       var aviso = b.closest(".caixa").querySelector(".ok-link");
       function reserva() {
         if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function () {});
@@ -519,7 +509,6 @@ var CONFIG = {
     else evento("ViewContent", valor);
   });
   document.getElementById("btn-copiar").addEventListener("click", function () { evento("InitiateCheckout", valor); });
-  document.getElementById("btn-baixar").addEventListener("click", function () { evento("StartTrial", { value: 0, currency: "BRL" }); });
   // Enviar comprovante NAO e compra confirmada: vira Lead. O Purchase real vem da Kiwify (Pixel configurado no produto).
   w.addEventListener("click", function () { evento("Lead", { value: c.preco, currency: "BRL", content_name: "pix-manual-whatsapp" }); });
   document.getElementById("link-email").addEventListener("click", function () { evento("Lead", { value: c.preco, currency: "BRL", content_name: "pix-manual-email" }); });
