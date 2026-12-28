@@ -231,6 +231,7 @@ var CONFIG = {
       <button type="button" role="tab" aria-selected="false" data-ex="quatro">4 águas</button>
       <button type="button" role="tab" aria-selected="false" data-ex="uma">1 água</button>
       <button type="button" role="tab" aria-selected="false" data-ex="plat">Embutido em platibanda</button>
+      <button type="button" role="tab" aria-selected="false" data-ex="complexo">Telhados complexos</button>
     </div>
     <div class="comparar" id="comparar">
       <img id="ex-depois" src="midia/exemplos/duas-depois.jpg" alt="Depois do plugin" width="1400" height="875">
@@ -532,7 +533,8 @@ var CONFIG = {
     duas:   "Duas águas com beiral de 60 cm, telha de fibrocimento, cumeeira e calha nas duas bordas baixas.",
     quatro: "Quatro águas com beiral de 60 cm, telha cerâmica colonial, cumeeira e espigões.",
     uma:    "Uma água com beiral de 50 cm, telha termoacústica e calha na borda baixa.",
-    plat:   "Telhado embutido em platibanda, duas águas a 10%, telha metálica TP40, calhas e rufos."
+    plat:   "Telhado embutido em platibanda, duas águas a 10%, telha metálica TP40, calhas e rufos.",
+    complexo: "Telhado em L de quatro águas unido a outro telhado menor: o plugin lê os dois como um só. Telha de fibrocimento, cumeeiras e espigões recortados nos encontros, rincões, terças, tesouras e calhas. Ilustração feita a partir do telhado que o plugin gerou no Revit."
   };
   var dep = document.getElementById("ex-depois"), ant = document.getElementById("ex-antes");
   var ladoAntes = document.getElementById("lado-antes"), divisa = document.getElementById("divisa");
